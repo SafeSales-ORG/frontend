@@ -12,7 +12,7 @@
  * mock does not send any.
  *
  * Shapes returned here match `./types.ts` (the real backend contract) so a
- * single env-var flip (`VITE_API_URL` + `VITE_DEMO_MODE=false`) swaps in the
+ * single env-var flip (`VITE_API_URL` + `VITE_USE_BACKEND=true`) swaps in the
  * real backend with no component changes.
  */
 

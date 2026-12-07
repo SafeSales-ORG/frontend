@@ -72,14 +72,14 @@ Copy `.env.example` to `.env`. Key variables:
 | Variable | Purpose |
 |---|---|
 | `VITE_API_URL` | Backend base URL (e.g. the deployed backend, or `http://localhost:3000`). |
-| `VITE_DEMO_MODE` | `true` runs the whole app on an in-memory mock (no backend) and unlocks `/admin` — useful for UI work and demos. `false` uses the real backend. |
+| `VITE_USE_BACKEND` | `true` (together with `VITE_API_URL`) talks to the real backend. Anything else runs the whole app on an in-memory mock (no backend) and unlocks `/admin`. Demo mode is the default. |
 | `VITE_GOOGLE_CLIENT_ID` | Google OAuth client ID (for "Continue with Google"). |
 | `VITE_GOOGLE_ENABLED` | `true` shows the Google sign-in button. Leave unset/`false` to hide it (until the OAuth origins are configured). |
 | `VITE_APP_URL` | Public app URL, used in shared links. |
 | `VITE_SUPPORT_EMAIL` / `VITE_SUPPORT_WHATSAPP` | Shown in the Help dialog (optional). |
 
 > **Demo mode** is the fastest way to click through the whole flow with no backend.
-> Set `VITE_DEMO_MODE=true` and run `npm run dev`.
+> It is the default: run `npm run dev` without `VITE_USE_BACKEND=true`.
 
 ---
 
