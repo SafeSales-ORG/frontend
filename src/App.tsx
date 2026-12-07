@@ -8,6 +8,7 @@ import { MarketSync } from '@/components/MarketSync';
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ErrorBoundary } from '@/components/safesale/ErrorBoundary';
+import { DemoBanner } from '@/components/safesale/DemoBanner';
 import AppRouter from './AppRouter';
 import { GOOGLE_CLIENT_ID, GOOGLE_SIGN_IN_ENABLED } from '@/lib/config';
 
@@ -43,6 +44,7 @@ export function App() {
             <MarketSync />
             <TooltipProvider>
               <Toaster />
+              <DemoBanner />
               <ErrorBoundary>
                 <Suspense>
                   <AppRouter />
