@@ -13,7 +13,7 @@
  *   The queue is fed by `apiClient.getDisputes()` and the "Resolve"
  *   action calls `apiClient.resolveDispute(id, { outcome, splitPct,
  *   rationale })` — both wired through the API seam. In demo mode
- *   (`VITE_DEMO_MODE=true`) these resolve against the in-memory mock;
+ *   (the default, unless `VITE_USE_BACKEND=true`) these resolve against the in-memory mock;
  *   against the real backend they hit `GET /api/admin/disputes` and
  *   `POST /api/admin/disputes/:id/resolve` (enumerated in `BACKEND.md`).
  */

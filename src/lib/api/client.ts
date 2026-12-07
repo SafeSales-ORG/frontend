@@ -152,14 +152,6 @@ export const API_BACKEND_CONFIGURED: boolean =
   import.meta.env.VITE_API_URL.length > 0;
 
 /**
- * Demo mode. When `VITE_DEMO_MODE=true`, every call is served by the
- * in-memory mock client regardless of whether a backend URL is set — a
- * single switch for a reliable judges' demo that never touches a live
- * backend. It also unlocks `/admin` (see MediatorGate) and seeds
- * believable data. Set it back to `false` (or remove it) to use the real
- * Railway backend.
- */
-/**
  * Who is reading a case thread. The buyer proves it with their order link
  * token; `as` only matters in demo mode, where there are no real accounts.
  */
@@ -168,7 +160,16 @@ export interface ThreadViewer {
   as?: DisputeParty;
 }
 
-export const DEMO_MODE: boolean = import.meta.env.VITE_DEMO_MODE === "true";
+/**
+ * Demo mode is the default: every call is served by the in-memory mock, so
+ * the public site never depends on a live server. It also unlocks `/admin`
+ * (see MediatorGate) and seeds believable data.
+ *
+ * To use the real backend, set BOTH `VITE_USE_BACKEND=true` and
+ * `VITE_API_URL`. Missing either one keeps the app in demo mode.
+ */
+export const DEMO_MODE: boolean = !(
+  import.meta.env.VITE_USE_BACKEND === "true" && API_BACKEND_CONFIGURED
+);
 
-export const apiClient: ApiClient =
-  DEMO_MODE || !API_BACKEND_CONFIGURED ? mockApi : httpApi;
+export const apiClient: ApiClient = DEMO_MODE ? mockApi : httpApi;

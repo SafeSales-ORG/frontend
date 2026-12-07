@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 import { LockKey } from "@phosphor-icons/react";
 
 import { useAuth } from "@/hooks/useAuth";
-import { apiClient } from "@/lib/api";
+import { apiClient, DEMO_MODE } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { BrandIcon } from "@/components/safesale/BrandIcon";
 
@@ -18,7 +18,7 @@ import { BrandIcon } from "@/components/safesale/BrandIcon";
  */
 export function MediatorGate({ children }: { children: React.ReactNode }) {
   const { isAuthed } = useAuth();
-  const demo = import.meta.env.VITE_DEMO_MODE === "true";
+  const demo = DEMO_MODE;
 
   const me = useQuery({
     queryKey: ["safesale", "me"],
